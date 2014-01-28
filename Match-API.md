@@ -10,7 +10,7 @@ class Address(StructuredNode):
 class Car(StructuredNode):
    model = StringProperty(unique_index=True)
 
-class Friend(StructuredNode):
+class User(StructuredNode):
    name = StringProperty(unique_index=True)
    age = IntegerProperty()
    friend = Relationship(Address, 'FRIEND', ZeroOrMore)
