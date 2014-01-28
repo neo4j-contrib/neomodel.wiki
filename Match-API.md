@@ -1,5 +1,22 @@
 (Used to be called `traverse()`)
 
+```python
+class Address(StructuredNode):
+   name = StringProperty()
+   street = StringProperty()
+   town = StringProperty()
+   post_code = StringProperty()
+
+class Car(StructuredNode):
+   model = StringProperty(unique_index=True)
+
+class Friend(StructuredNode):
+   name = StringProperty(unique_index=True)
+   age = IntegerProperty()
+   friend = Relationship(Address, 'FRIEND', ZeroOrMore)
+   address = Relationship(Address, 'ADDRESS', ZeroOrOne)
+   car =  Relationship(Address, 'CAR', ZeroOrOne)
+```
 Matching relationships:
 
 ```python
@@ -9,10 +26,16 @@ jim.match_friends(since__gt=yesterday()) # rel property since is greater than ye
 ```
 
 Filtering nodes returned in a match
+
 ```python
 jim.match_friends().where(name="Suzan")
 
-jim.match_friends(since__gt=yesterday()).where(age__gt=2) # where statement acts on matched node?
+ # where statement acts on last matched node?
+jim.match_friends(since__gt=yesterday()).where(age__gt=2)
 ```
-Must have or must not have a rel:
 
+Must have or must not have a relationship:
+
+```python
+jim.match_friends().has_a('address').has_no('car')
+```
