@@ -39,3 +39,13 @@ Must have or must not have a relationship:
 ```python
 jim.match_friends().has_a('address').has_no('car')
 ```
+
+## class (label) match
+```python
+User.where(age__lt=16)
+```
+or perhaps
+```python
+User.match(age__lt=16)
+```
+
