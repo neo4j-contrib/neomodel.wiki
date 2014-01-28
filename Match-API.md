@@ -40,6 +40,12 @@ Must have or must not have a relationship:
 jim.match_friends().has_a('address').has_no('car')
 ```
 
+## ideas
+
+```python
+.filter() and .exclude() # rather than where()
+```
+
 ## class (label) match
 ```python
 User.where(age__lt=16)
