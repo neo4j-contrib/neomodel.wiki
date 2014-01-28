@@ -1,3 +1,5 @@
+(Used to be called `traverse()`)
+
 Matching relationships:
 
 ```python
