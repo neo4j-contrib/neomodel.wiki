@@ -54,6 +54,7 @@ or perhaps
 
 ```python
 User.match(age__lt=16)
-```
+
+User.match.filter(age__lt=16).exclude(age__gt=18)```
 
 Do we want filter and exclude?
