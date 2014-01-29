@@ -18,7 +18,7 @@ class User(StructuredNode):
    address = Relationship(Address, 'ADDRESS', ZeroOrOne)
    car =  Relationship(Address, 'CAR', ZeroOrOne)
 ```
-Matching relationships:
+Matching by label from a class
 
 ```python
 User.filter(age__lt=16, )
@@ -29,4 +29,7 @@ jim.friends.match(since__gt=yesterday()).filter(age__gt=5)
 
 jim.friends.match(since__lt=year()).car.match(..).filter(model="")
 ```
-Do we want filter and exclude?
+
+Issues:
+- multi type relationships
+- how to return multiple types of node
