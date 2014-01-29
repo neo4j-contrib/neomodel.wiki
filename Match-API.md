@@ -51,7 +51,9 @@ jim.match_friends().has_a('address').has_no('car')
 User.where(age__lt=16)
 ```
 or perhaps
+
 ```python
 User.match(age__lt=16)
 ```
 
+Do we want filter and exclude?
