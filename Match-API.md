@@ -40,12 +40,13 @@ jim.friends.filter(age__gt=5)
 jim.friends.exclude(age__lt=18) # negated
 ```
 
-## match rels with properties then filter on node properties
+## Match and filter
+match rels with properties then filter on node properties
 ```python
 jim.friends.match(since__gt=yesterday()).filter(age__gt=5)
 ```
 
-## traverse matched nodes relationship (2 edges)
+## 2 level match
 ```python
 jim.friends.match(since__lt=year()).car.match(**kwargs).filter(model="")
 ```
