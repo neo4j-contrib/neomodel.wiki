@@ -51,6 +51,11 @@ jim.friends.match(since__gt=yesterday()).filter(age__gt=5)
 jim.friends.match(since__lt=year()).car.match(**kwargs).filter(model="")
 ```
 
+## Nodes with or with out a relationship
+```python
+# TODO
+```
+
 Issues:
 - multi type relationships - disable chaining on multi type relationships.
 - how to return multiple types of node
