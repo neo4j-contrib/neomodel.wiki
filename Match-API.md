@@ -59,10 +59,9 @@ Users.filter(age__gt=18).has(
     address=False)
 
 # friends that own a car with a trailer
-
 me.friends.all().car.all().has(trailer=True)
 ```
 
 Issues:
-- multi type relationships - disable chaining on multi type relationships.
+- multi type relationships - solution: disable chaining on multi type relationships.
 - how to return multiple types of node
