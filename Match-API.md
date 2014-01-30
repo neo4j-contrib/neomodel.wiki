@@ -18,26 +18,36 @@ class User(StructuredNode):
    address = Relationship(Address, 'ADDRESS', ZeroOrOne)
    car =  Relationship(Address, 'CAR', ZeroOrOne)
 ```
-Matching by label from a class
 
+## Matching by label from a class
 ```python
-User.filter(age__lt=16, )
-User.exclude(age__lt=16, )
+User.filter(age__lt=16)
+User.exclude(age__lt=16)
+
+# chain able:
+User.filter(age__lt=16).exclude(age__lt=4)
 ```
 
+## Relationship manager methods
+```python
+jim.friends.all()
+
+# only where rel property since is less than year
+jim.friends.match(since__lt=year())
+
+# replaces search() as that is now deprecated
+jim.friends.filter(age__gt=5)
+jim.friends.exclude(age__lt=18) # negated
+```
+
+## match rels with properties then filter on node properties
 ```python
 jim.friends.match(since__gt=yesterday()).filter(age__gt=5)
-jim.friends.all()
-jim.friends.match(since__lt=year()).car.match(..).filter(model="")
-jim.friends.filter(....) # same as search() although thats now deprecated
-jim.friends.filter(....) # same as search() but negated
-jim.friends.get() # calls filter but
+```
 
-jim.friends.match() # returns NodeSet
-jim.friends.filter() # returns NodeSet
-
-# there is no match() method on a NodeSet so jim.friends.filter().match() won't work
-
+## traverse matched nodes relationship (2 edges)
+```python
+jim.friends.match(since__lt=year()).car.match(**kwargs).filter(model="")
 ```
 
 Issues:
