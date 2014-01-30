@@ -51,9 +51,12 @@ jim.friends.match(since__gt=yesterday()).filter(age__gt=5)
 jim.friends.match(since__lt=year()).car.match(**kwargs).filter(model="")
 ```
 
-## Nodes with or with out a relationship
+## filtering nodes with or without a relationship
 ```python
-# TODO
+# users older than 18 who own a car made over 2 years ago but don't have an address
+Users.filter(age__gt=18).has(
+    car=Car.filter(manufactured__lt=two_years()),
+    address=False)
 ```
 
 Issues:
