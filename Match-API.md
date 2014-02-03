@@ -80,7 +80,6 @@ aset = NodeSet(source=User.filter()) = NodeSet(source=User).filter()
 aset.exclude(**kwargs)
 
 # Traversal
-```python
 user.friends # returns Traversal(source=node, target=node_class)
 # .all() returns NodeSet(source=traversal)
 # .filter() returns NodeSet(source=traversal) (with a filter applied)
