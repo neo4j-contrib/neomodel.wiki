@@ -67,6 +67,22 @@ me.friends.all().car.all().has(trailer=True)
 Users.filter(age__gt=18).has(car=peugot306)
 ```
 
-Issues:
+# Issues:
 - multi type relationships - solution: disable chaining on multi type relationships.
 - how to return multiple types of node
+
+# Under the hood
+```python
+NodeSet(source)
+Traversal(source=, target=)
+# Filter
+aset = NodeSet(source=User.filter()) = NodeSet(source=User).filter()
+aset.exclude(**kwargs)
+
+# Traversal
+```python
+user.friends # returns Traversal(source=node, target=node_class)
+# .all() returns NodeSet(source=traversal)
+# .filter() returns NodeSet(source=traversal) (with a filter applied)
+user.friends.match(since__gt=today) # sets the parameters of the traversal returns NodeSet
+```
