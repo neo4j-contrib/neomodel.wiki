@@ -64,7 +64,7 @@ me.friends.all().car.all().has(trailer=True)
 
 ## Check that they are related to a particular node
 ```
-Users.filter(age__gt=18).has(car=peugot306)
+Users.filter(age__gt=18).has(car=False, van=Van.filter(model='Ford')
 ```
 
 # Issues:
