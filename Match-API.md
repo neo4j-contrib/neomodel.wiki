@@ -21,11 +21,11 @@ class User(StructuredNode):
 
 ## Matching by label from a class
 ```python
-User.filter(age__lt=16)
-User.exclude(age__lt=16)
+User.nodes.filter(age__lt=16)
+User.nodes.exclude(age__lt=16)
 
 # chain able:
-User.filter(age__lt=16).exclude(age__lt=4)
+User.nodes.filter(age__lt=16).exclude(age__lt=4)
 ```
 
 ## Relationship manager methods
@@ -54,7 +54,7 @@ jim.friends.match(since__lt=year()).car.match(**kwargs).filter(model="")
 ## Filtering nodes by their relationships
 ```python
 # users older than 18 who own a car made over 2 years ago but don't have an address
-Users.filter(age__gt=18).has(
+Users.nodes.filter(age__gt=18).has(
     car=Car.filter(manufactured__lt=two_years()),
     address=False)
 
@@ -64,7 +64,7 @@ me.friends.all().car.all().has(trailer=True)
 
 ## Check that they are related to a particular node
 ```
-Users.filter(age__gt=18).has(car=False, van=Van.filter(model='Ford')
+Users.nodes.filter(age__gt=18).has(car=False, van=Van.filter(model='Ford')
 ```
 
 # Issues:
