@@ -34,9 +34,10 @@ Version <NEW_VERSION_HERE> 2018-10-04
 $ vi setup.py
 ```
 
-5. Commit the changes and tag
+5. Commit the changes, tag and push
 
 ```
 $ git commit -a -m "<VERSION_NUMBER> release"
 $ git tag <VERSION_NUMBER>
+$ git push --tags
 ```
