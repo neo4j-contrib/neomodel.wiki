@@ -23,7 +23,7 @@ $ vi Changelog
 Change log format like so
 
 ```
-Version <NEW_VERSION_HERE> 2018-10-04                                                  
+Version <VERSION_NUMBER> 2018-10-04                                                  
  * Add check for wiping db on test run - Athanasios
  * Correct function name in doc string - Henry Jordan
 ```
@@ -40,4 +40,19 @@ $ vi setup.py
 $ git commit -a -m "<VERSION_NUMBER> release"
 $ git tag <VERSION_NUMBER>
 $ git push --tags
+```
+
+6. Make sure you have twine and are auth'd with PyPi
+
+```
+$ pip install twine
+```
+
+7. Create and upload the dists
+
+```
+$ rm -rf dist/*
+$ python setup.py sdist
+$ twine upload dist/*
+```
 ```
