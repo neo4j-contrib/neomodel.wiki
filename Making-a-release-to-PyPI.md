@@ -55,4 +55,5 @@ $ rm -rf dist/*
 $ python setup.py sdist
 $ twine upload dist/*
 ```
-```
+
+8. Update read the docs with the latest
