@@ -1,0 +1,63 @@
+# Introduction
+This section of the Wiki is a review and summarisation of 'neomodel's [list of issues](https://github.com/neo4j-contrib/neomodel/issues), as of March 2019.
+
+At its `3.3.1` release, `neomodel` already contains a number of very useful OGM characteristics for Neo4J's backend. These have been added by approximately 28 contributors (via the Changelog) who have either added features out of their own use-cases or by responding to issues raised by `neomodel` users.
+
+Some of these "issues" however represent ideas that would take longer to incorporate to `neomodel`, primarily because they imply some form of redesign.
+
+In view of an upcoming major release, this document aims to collect together a number of features contributors might want to consider working on.
+
+**Please note:** The list has not been finalised yet. *Work in progress*
+
+## Improvements
+
+1. Infrastructure / Framework
+    * Refers to improvements in the Python distribution files, test scripts, Travis CI scripts
+    1. Neo4J Python driver.
+        * [Don't pin the version of the neo4j driver](https://github.com/neo4j-contrib/neomodel/issues/290)
+        * 
+
+## Features
+* [Implement Composite keys](https://github.com/neo4j-contrib/neomodel/issues/286)
+* [Implement `in` operator for fields of type `Array`](https://github.com/neo4j-contrib/neomodel/issues/284)
+* `Relationship` management:
+    1. [Revamp `Relationship` semantics](https://github.com/neo4j-contrib/neomodel/issues/282)
+    2. [Enforce `Relationship` multiplicity](https://github.com/neo4j-contrib/neomodel/issues/352) (also, [here](https://github.com/neo4j-contrib/neomodel/issues/275)).
+* `*Property` management.
+    *  `StringProperty`
+        1. [Make `choices` parameter a callable](https://github.com/neo4j-contrib/neomodel/issues/291)
+        2. [Enforce a Max Length Check](https://github.com/neo4j-contrib/neomodel/issues/338)
+            *. [Warn against using very long string attributes as indices](https://github.com/neo4j-contrib/neomodel/issues/377)
+    * `DiskFileProperty`
+        * [Implement a `Property` for handling files (stored externally) as properties](https://github.com/neo4j-contrib/neomodel/issues/240)
+    * `DecimalProperty`
+        * [Implement a `Property` for handling monetary values](https://github.com/neo4j-contrib/neomodel/issues/235)
+* Implement / Revamp batch operations (potentially asynchronous)
+    * Any interaction with the database layer via neomodel is known to be slow. This is because every interaction 
+      is translated into a query and every query runs into its own session. The alternative to this currently is to 
+      start a transaction which will effectively gather a number of queries (within the transaction) and apply them 
+      in one big block to the database directly.
+    * Another way that this is dealt with is by writing CYPHER queries that accept a large number of "parameters" 
+      in the form of an array that is "unwinded" before applying the operation to the database. This is currently 
+      used within `neomodel` in what has been called [Batch Operations](https://neomodel.readthedocs.io/en/latest/batch.html).
+    * This however is limited to the CREATE and UPDATE operations and a number of different issues have been created
+      so far that point towards more general aspects of "batch operations" that could be added to neomodel. These are
+      as follows:
+        1. [Make `clear_neo4j_database` iterative](https://github.com/neo4j-contrib/neomodel/issues/407)
+        2. [Generators for large datasets](https://github.com/neo4j-contrib/neomodel/issues/135)
+
+* **Transaction management**
+    1. [Guard against cluster structure changes](https://github.com/neo4j-contrib/neomodel/issues/335) (also, [here](https://github.com/neo4j-contrib/neomodel/pull/398))
+    2. [Improve client-server sync for specific operations](https://github.com/neo4j-contrib/neomodel/issues/303)
+    3. [Implement nested transactions](https://github.com/neo4j-contrib/neomodel/issues/295)
+    4. [Close sessions explicitly](https://github.com/neo4j-contrib/neomodel/issues/259)
+
+## Documentation
+
+The documentation would benefit from a thorough proof reading in general to ensure that examples are consistent and match the current release. 
+
+Other, more specific issues are as follows:
+
+* [Properties beginning with underscore can be ignored by `neomodel`](https://github.com/neo4j-contrib/neomodel/issues/279)
+* [Email property seems to be required](https://github.com/neo4j-contrib/neomodel/issues/369)
+* [Bad type in string docs of `get_or_create`](https://github.com/neo4j-contrib/neomodel/issues/371) (Same thing also true for `create`)
