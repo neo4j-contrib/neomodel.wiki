@@ -52,7 +52,7 @@ More specific issues are as follows:
 ####  `StringProperty`
 1. [Make `choices` parameter a callable](https://github.com/neo4j-contrib/neomodel/issues/291)
 2. [Enforce a Max Length Check](https://github.com/neo4j-contrib/neomodel/issues/338)
-    *. [Warn against using very long string attributes as indices](https://github.com/neo4j-contrib/neomodel/issues/377)
+   *. [Warn against using very long string attributes as indices](https://github.com/neo4j-contrib/neomodel/issues/377)
 
 #### `DiskFileProperty`
 1. [Implement a `Property` for handling files (stored externally) as properties](https://github.com/neo4j-contrib/neomodel/issues/240)
