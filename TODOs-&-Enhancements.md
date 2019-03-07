@@ -18,41 +18,64 @@ In view of an upcoming major release, this document aims to collect together a n
         * 
 
 ## Features
+
+### General
 * [Implement Composite keys](https://github.com/neo4j-contrib/neomodel/issues/286)
+* [Implement `Path` data type resolution](https://github.com/neo4j-contrib/neomodel/issues/130)
 * [Implement `in` operator for fields of type `Array`](https://github.com/neo4j-contrib/neomodel/issues/284)
-* `Relationship` management:
-    1. [Revamp `Relationship` semantics](https://github.com/neo4j-contrib/neomodel/issues/282)
-    2. [Enforce `Relationship` multiplicity](https://github.com/neo4j-contrib/neomodel/issues/352) (also, [here](https://github.com/neo4j-contrib/neomodel/issues/275)).
-* `*Property` management.
-    *  `StringProperty`
-        1. [Make `choices` parameter a callable](https://github.com/neo4j-contrib/neomodel/issues/291)
-        2. [Enforce a Max Length Check](https://github.com/neo4j-contrib/neomodel/issues/338)
-            *. [Warn against using very long string attributes as indices](https://github.com/neo4j-contrib/neomodel/issues/377)
-    * `DiskFileProperty`
-        * [Implement a `Property` for handling files (stored externally) as properties](https://github.com/neo4j-contrib/neomodel/issues/240)
-    * `DecimalProperty`
-        * [Implement a `Property` for handling monetary values](https://github.com/neo4j-contrib/neomodel/issues/235)
-* Implement / Revamp batch operations (potentially asynchronous)
-    * Any interaction with the database layer via neomodel is known to be slow. This is because every interaction 
-      is translated into a query and every query runs into its own session. The alternative to this currently is to 
-      start a transaction which will effectively gather a number of queries (within the transaction) and apply them 
-      in one big block to the database directly.
-    * Another way that this is dealt with is by writing CYPHER queries that accept a large number of "parameters" 
-      in the form of an array that is "unwinded" before applying the operation to the database. This is currently 
-      used within `neomodel` in what has been called [Batch Operations](https://neomodel.readthedocs.io/en/latest/batch.html).
-    * This however is limited to the CREATE and UPDATE operations and a number of different issues have been created
-      so far that point towards more general aspects of "batch operations" that could be added to neomodel. These are
-      as follows:
-        1. [Make `clear_neo4j_database` iterative](https://github.com/neo4j-contrib/neomodel/issues/407)
-        2. [Generators for large datasets](https://github.com/neo4j-contrib/neomodel/issues/135)
+* [Implement *"...some kind of prefetch mechanism, like in Django..."*](https://github.com/neo4j-contrib/neomodel/issues/250)
 
-* **Transaction management**
-    1. [Guard against cluster structure changes](https://github.com/neo4j-contrib/neomodel/issues/335) (also, [here](https://github.com/neo4j-contrib/neomodel/pull/398))
-    2. [Improve client-server sync for specific operations](https://github.com/neo4j-contrib/neomodel/issues/303)
-    3. [Implement nested transactions](https://github.com/neo4j-contrib/neomodel/issues/295)
-    4. [Close sessions explicitly](https://github.com/neo4j-contrib/neomodel/issues/259)
+### `Relationship` management
+1. [Revamp `Relationship` semantics](https://github.com/neo4j-contrib/neomodel/issues/282)
+2. [Enforce `Relationship` multiplicity](https://github.com/neo4j-contrib/neomodel/issues/352) (also, [here](https://github.com/neo4j-contrib/neomodel/issues/275)).
+3. [Introduce `prevent_loops` constraint for reflexive relationships](https://github.com/neo4j-contrib/neomodel/issues/252)
+    * This could lead to the definition of a `ReflexiveRelationship`. Explicitly setting the relationship type to
+      "Reflexive" would imply that the node gets a `To` (or `From`) relationship added towards nodes of the 
+       same type as the one attempted to be created, with its own relationship label **and** optional parameter
+      `prevent_loops`.
+4. [Introduce ordering by a relationship property attribute in `neomodel` queries](https://github.com/neo4j-contrib/neomodel/issues/257)
+    * Also related to [this](https://github.com/neo4j-contrib/neomodel/issues/277)
 
-## Documentation
+### `*Property` management.
+*  `StringProperty`
+    1. [Make `choices` parameter a callable](https://github.com/neo4j-contrib/neomodel/issues/291)
+    2. [Enforce a Max Length Check](https://github.com/neo4j-contrib/neomodel/issues/338)
+        *. [Warn against using very long string attributes as indices](https://github.com/neo4j-contrib/neomodel/issues/377)
+* `DiskFileProperty`
+   * [Implement a `Property` for handling files (stored externally) as properties](https://github.com/neo4j-contrib/neomodel/issues/240)
+* `DecimalProperty`
+    * [Implement a `Property` for handling monetary values](https://github.com/neo4j-contrib/neomodel/issues/235)
+
+### Query management
+
+* Consistency of returned results from `neomodel`'s query mechanism
+    * [Implement consistent use of `NodeSet` to enrich querying capabilities](https://github.com/neo4j-contrib/neomodel/issues/232)
+        * [Possibly also related to returning Django `QuerySet` from neomodel](https://github.com/neo4j-contrib/neomodel/issues/394)
+        * [Possibly also related to `match()` returning `Traversal` rather than `NodeSet`](https://github.com/neo4j-contrib/neomodel/issues/277)
+* [Proposal to filter on generic cypher expression](https://github.com/neo4j-contrib/neomodel/issues/343)
+
+### Implement / Revamp batch operations (potentially asynchronous)
+* Any interaction with the database layer via neomodel is known to be slow. This is because every interaction 
+  is translated into a query and every query runs into its own session. The alternative to this currently is to 
+  start a transaction which will effectively gather a number of queries (within the transaction) and apply them 
+  in one big block to the database directly.
+ * Another way that this is dealt with is by writing CYPHER queries that accept a large number of "parameters" 
+   in the form of an array that is "unwinded" before applying the operation to the database. This is currently 
+   used within `neomodel` in what has been called [Batch Operations](https://neomodel.readthedocs.io/en/latest/batch.html).
+* This however is limited to the CREATE and UPDATE operations and a number of different issues have been created
+  so far that point towards more general aspects of "batch operations" that could be added to neomodel. These are
+  as follows:
+    1. [Make `clear_neo4j_database` iterative](https://github.com/neo4j-contrib/neomodel/issues/407)
+    2. [Generators for large datasets](https://github.com/neo4j-contrib/neomodel/issues/135)
+
+### Transaction management
+1. [Guard against cluster structure changes](https://github.com/neo4j-contrib/neomodel/issues/335) (also, [here](https://github.com/neo4j-contrib/neomodel/pull/398))
+2. [Improve client-server sync for specific operations](https://github.com/neo4j-contrib/neomodel/issues/303)
+3. [Implement nested transactions](https://github.com/neo4j-contrib/neomodel/issues/295)
+4. [Close sessions explicitly](https://github.com/neo4j-contrib/neomodel/issues/259)
+5. [Implement Neo4j bookmarks for causal clustering synchronisation](https://github.com/neo4j-contrib/neomodel/issues/257).
+
+### Documentation
 
 The documentation would benefit from a thorough proof reading in general to ensure that examples are consistent and match the current release. 
 
@@ -61,3 +84,4 @@ Other, more specific issues are as follows:
 * [Properties beginning with underscore can be ignored by `neomodel`](https://github.com/neo4j-contrib/neomodel/issues/279)
 * [Email property seems to be required](https://github.com/neo4j-contrib/neomodel/issues/369)
 * [Bad type in string docs of `get_or_create`](https://github.com/neo4j-contrib/neomodel/issues/371) (Same thing also true for `create`)
+* [Docs on exception raised by Structurednode.nodes.get is incorrect](https://github.com/neo4j-contrib/neomodel/issues/301)
