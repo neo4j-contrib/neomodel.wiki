@@ -54,7 +54,7 @@ More specific issues are as follows:
 2. [Enforce a Max Length Check](https://github.com/neo4j-contrib/neomodel/issues/338)
     *. [Warn against using very long string attributes as indices](https://github.com/neo4j-contrib/neomodel/issues/377)
 
-#### DiskFileProperty
+#### `DiskFileProperty`
 1. [Implement a `Property` for handling files (stored externally) as properties](https://github.com/neo4j-contrib/neomodel/issues/240)
 
 #### `DecimalProperty`
