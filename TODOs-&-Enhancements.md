@@ -32,9 +32,10 @@ More specific issues are as follows:
 
 ### General
 1. [Implement Composite keys](https://github.com/neo4j-contrib/neomodel/issues/286)
-2. [Implement `in` operator for fields of type `Array`](https://github.com/neo4j-contrib/neomodel/issues/284)
-3. [Implement `Path` data type resolution](https://github.com/neo4j-contrib/neomodel/issues/130)
-4. [Implement *"...some kind of prefetch mechanism, like in Django..."*](https://github.com/neo4j-contrib/neomodel/issues/250)
+2. [Implement a "migration tool" that can infer and apply modifications to a neo4j dbms so that it reflects the models](https://github.com/neo4j-contrib/neomodel/issues/422#issuecomment-470896817)
+3. [Implement `in` operator for fields of type `Array`](https://github.com/neo4j-contrib/neomodel/issues/284)
+4. [Implement `Path` data type resolution](https://github.com/neo4j-contrib/neomodel/issues/130)
+5. [Implement *"...some kind of prefetch mechanism, like in Django..."*](https://github.com/neo4j-contrib/neomodel/issues/250)
 
 ### `Relationship` management
 1. [Revamp `Relationship` semantics](https://github.com/neo4j-contrib/neomodel/issues/282)
