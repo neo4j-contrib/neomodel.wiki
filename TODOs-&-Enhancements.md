@@ -39,6 +39,7 @@ More specific issues are as follows:
 
 ### `Relationship` management
 1. [Revamp `Relationship` semantics](https://github.com/neo4j-contrib/neomodel/issues/282)
+    * Have the label of the relationship declared along with the relationship class to prevent assigning a model to the wrong relationship label. This would also help with inheritance as it would be impossible to assign the wrong relationship label to a derived class.
 2. [Enforce `Relationship` multiplicity](https://github.com/neo4j-contrib/neomodel/issues/352) (also, [here](https://github.com/neo4j-contrib/neomodel/issues/275)).
 3. [Introduce `prevent_loops` constraint for reflexive relationships](https://github.com/neo4j-contrib/neomodel/issues/252)
     * This could lead to the definition of a `ReflexiveRelationship`. Explicitly setting the relationship type to
