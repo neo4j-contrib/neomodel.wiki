@@ -16,6 +16,8 @@ Refers to improvements in the Python distribution files, test scripts, Travis CI
 
 * Neo4J Python driver.
     * [Don't pin the version of the neo4j driver](https://github.com/neo4j-contrib/neomodel/issues/290)
+        * ACTION: **Pin the driver but update code so that it works with the latest version**.
+
 
 ### Documentation
 The documentation would benefit from a thorough proof reading in general to ensure that examples are consistent and match the functionaltiy of the current release. 
