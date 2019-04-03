@@ -71,6 +71,7 @@ More specific issues are as follows:
         * [Possibly also related to returning Django `QuerySet` from neomodel](https://github.com/neo4j-contrib/neomodel/issues/394)
         * [Possibly also related to `match()` returning `Traversal` rather than `NodeSet`](https://github.com/neo4j-contrib/neomodel/issues/277)
 2. [Implement filtering on generic cypher expression](https://github.com/neo4j-contrib/neomodel/issues/343)
+3. [Review and expand the use of backtics](https://github.com/neo4j-contrib/neomodel/issues/292#issuecomment-478381454)
 
 ### Implement / Revamp batch operations (potentially asynchronous)
 * Any interaction with the database layer via neomodel is known to be slow. This is because every interaction 
