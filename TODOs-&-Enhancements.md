@@ -64,6 +64,10 @@ More specific issues are as follows:
 #### `DecimalProperty`
 1. [Implement a `Property` for handling monetary values](https://github.com/neo4j-contrib/neomodel/issues/235)
 
+#### `Date*` Properties
+
+1. [Update the data marshaling to convert from and to native data types](https://github.com/neo4j-contrib/neomodel/issues/441)
+
 ### Query management
 
 1. Consistency of returned results from `neomodel`'s query mechanism
