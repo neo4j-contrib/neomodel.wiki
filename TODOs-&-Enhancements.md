@@ -33,6 +33,7 @@ More specific issues are as follows:
 ## Features
 
 ### General
+1. [Improve `neomodel`'s `in` operator to work over any iterable](https://github.com/neo4j-contrib/neomodel/issues/443)
 1. [Implement Composite keys](https://github.com/neo4j-contrib/neomodel/issues/286)
 2. [Implement a "migration tool" that can infer and apply modifications to a neo4j dbms so that it reflects the models](https://github.com/neo4j-contrib/neomodel/issues/422#issuecomment-470896817)
 3. [Implement `in` operator for fields of type `Array`](https://github.com/neo4j-contrib/neomodel/issues/284)
@@ -90,7 +91,7 @@ More specific issues are as follows:
   as follows:
     1. [Make `clear_neo4j_database` iterative](https://github.com/neo4j-contrib/neomodel/issues/407)
     2. [Generators for large datasets](https://github.com/neo4j-contrib/neomodel/issues/135)
-    3. [Considerlazy instantiation of queries for `DELETE, UPDATE` operations](https://github.com/neo4j-contrib/neomodel/issues/353)
+    3. [Consider lazy instantiation of queries for `DELETE, UPDATE` operations](https://github.com/neo4j-contrib/neomodel/issues/353)
 
 ### Transaction management
 1. [Guard against cluster structure changes](https://github.com/neo4j-contrib/neomodel/issues/335) (also, [here](https://github.com/neo4j-contrib/neomodel/pull/398))
