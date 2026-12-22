@@ -85,7 +85,7 @@ More specific issues are as follows:
   in one big block to the database directly.
  * Another way that this is dealt with is by writing CYPHER queries that accept a large number of "parameters" 
    in the form of an array that is "unwinded" before applying the operation to the database. This is currently 
-   used within `neomodel` in what has been called [Batch Operations](https://neomodel.readthedocs.io/en/latest/batch.html).
+   used within `neomodel` in what has been called [Batch Operations](https://neo4j-contrib.github.io/neomodel/batch.html).
 * This however is limited to the CREATE and UPDATE operations and a number of different issues have been created
   so far that point towards more general aspects of "batch operations" that could be added to neomodel. These are
   as follows:
